@@ -1,0 +1,660 @@
+{
+	"info": {
+		"_postman_id": "c46003a5-887f-4dd4-9597-a427c725c8a3",
+		"name": "swasthbhasha",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "27147145"
+	},
+	"item": [
+		{
+			"name": "Register a new user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\",\n  \"preferredLanguages\": [\"english\", \"hindi\"]\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/auth/register",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"auth",
+						"register"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Login with the user",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"var response = JSON.parse(pm.response.text());",
+							"pm.environment.set(\"token\", response.token);"
+						],
+						"type": "text/javascript",
+						"packages": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/auth/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"auth",
+						"login"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Login with the user",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"email\": \"test@example.com\",\n  \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5001/api/auth/login",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "195"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"c3-/Sk/SyWhWDoSn+BUiYdPKRoPWo4\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 27 Jun 2025 09:53:47 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyIjp7ImlkIjoiNjg1ZTQ1MjA0YTI4YTdlMDVhYWJlOWZiIn0sImlhdCI6MTc1MTAxODAyNywiZXhwIjoxNzUxMTA0NDI3fQ.wKVpAmDjnm6X3K3mj1ZABDBlQLbFaHZZWgV8psVA7Dk\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Create a medicine",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-auth-token",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Paracetamol\",\n  \"genericName\": \"Acetaminophen\",\n  \"description\": \"Used for pain relief and reducing fever\",\n  \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n  \"sideEffects\": \"Rarely causes side effects when taken as directed\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:5001/api/medicines",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"medicines"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Create a medicine",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Paracetamol\",\n  \"genericName\": \"Acetaminophen\",\n  \"description\": \"Used for pain relief and reducing fever\",\n  \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n  \"sideEffects\": \"Rarely causes side effects when taken as directed\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "http://localhost:5001/api/medicines",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"medicines"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "400"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"190-sbFirpG9inc4KEbJmVbeM9huoOM\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 27 Jun 2025 09:55:05 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"name\": \"Paracetamol\",\n    \"genericName\": \"Acetaminophen\",\n    \"description\": \"Used for pain relief and reducing fever\",\n    \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n    \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n    \"translations\": {},\n    \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n    \"_id\": \"685e6a79c313b985ae277610\",\n    \"createdAt\": \"2025-06-27T09:55:05.567Z\",\n    \"updatedAt\": \"2025-06-27T09:55:05.567Z\",\n    \"__v\": 0\n}"
+				}
+			]
+		},
+		{
+			"name": "Get all medicines",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-auth-token",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/medicines",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"medicines"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get all medicines",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5001/api/medicines",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"medicines"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2216"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"8a8-scP6InfdbeRtCa1MM4iy+pOixFE\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 27 Jun 2025 09:55:29 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"_id\": \"685e6a79c313b985ae277610\",\n        \"name\": \"Paracetamol\",\n        \"genericName\": \"Acetaminophen\",\n        \"description\": \"Used for pain relief and reducing fever\",\n        \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n        \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n        \"translations\": {},\n        \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n        \"createdAt\": \"2025-06-27T09:55:05.567Z\",\n        \"updatedAt\": \"2025-06-27T09:55:05.567Z\",\n        \"__v\": 0\n    },\n    {\n        \"_id\": \"685e6859c313b985ae277608\",\n        \"name\": \"Paracetamol\",\n        \"genericName\": \"Acetaminophen\",\n        \"description\": \"Used for pain relief and reducing fever\",\n        \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n        \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n        \"translations\": {},\n        \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n        \"createdAt\": \"2025-06-27T09:46:01.842Z\",\n        \"updatedAt\": \"2025-06-27T09:46:01.842Z\",\n        \"__v\": 0\n    },\n    {\n        \"_id\": \"685e5e74e09132a2b55f80ac\",\n        \"name\": \"Paracetamol\",\n        \"genericName\": \"Acetaminophen\",\n        \"description\": \"Used for pain relief and reducing fever\",\n        \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n        \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n        \"translations\": {},\n        \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n        \"createdAt\": \"2025-06-27T09:03:48.073Z\",\n        \"updatedAt\": \"2025-06-27T09:03:48.073Z\",\n        \"__v\": 0\n    },\n    {\n        \"_id\": \"685e46ac4a28a7e05aabe9fe\",\n        \"name\": \"Paracetamol\",\n        \"genericName\": \"Acetaminophen\",\n        \"description\": \"Used for pain relief and reducing fever\",\n        \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n        \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n        \"translations\": {\n            \"hindi\": {\n                \"name\": \"[hindi] Paracetamol\",\n                \"genericName\": \"[hindi] Acetaminophen\",\n                \"description\": \"[hindi] Used for pain relief and reducing fever\",\n                \"dosage\": \"[hindi] 500mg-1000mg every 4-6 hours as needed\",\n                \"sideEffects\": \"[hindi] Rarely causes side effects when taken as directed\",\n                \"_id\": \"685e5ed7e09132a2b55f80b1\"\n            },\n            \"tamil\": {\n                \"name\": \"[tamil] Paracetamol\",\n                \"genericName\": \"[tamil] Acetaminophen\",\n                \"description\": \"[tamil] Used for pain relief and reducing fever\",\n                \"dosage\": \"[tamil] 500mg-1000mg every 4-6 hours as needed\",\n                \"sideEffects\": \"[tamil] Rarely causes side effects when taken as directed\",\n                \"_id\": \"685e5ed7e09132a2b55f80b2\"\n            }\n        },\n        \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n        \"createdAt\": \"2025-06-27T07:22:20.803Z\",\n        \"updatedAt\": \"2025-06-27T07:22:20.803Z\",\n        \"__v\": 0\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Search for medicines",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-auth-token",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/medicines/search?query=para",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"medicines",
+						"search"
+					],
+					"query": [
+						{
+							"key": "query",
+							"value": "para"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Search for medicines",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5001/api/medicines/search?query=para",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"medicines",
+								"search"
+							],
+							"query": [
+								{
+									"key": "query",
+									"value": "para"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "2216"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"8a8-1cUP0AFg8lZtUZS1UgnmvSPIhEI\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 27 Jun 2025 09:55:46 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"_id\": \"685e46ac4a28a7e05aabe9fe\",\n        \"name\": \"Paracetamol\",\n        \"genericName\": \"Acetaminophen\",\n        \"description\": \"Used for pain relief and reducing fever\",\n        \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n        \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n        \"translations\": {\n            \"hindi\": {\n                \"name\": \"[hindi] Paracetamol\",\n                \"genericName\": \"[hindi] Acetaminophen\",\n                \"description\": \"[hindi] Used for pain relief and reducing fever\",\n                \"dosage\": \"[hindi] 500mg-1000mg every 4-6 hours as needed\",\n                \"sideEffects\": \"[hindi] Rarely causes side effects when taken as directed\",\n                \"_id\": \"685e5ed7e09132a2b55f80b1\"\n            },\n            \"tamil\": {\n                \"name\": \"[tamil] Paracetamol\",\n                \"genericName\": \"[tamil] Acetaminophen\",\n                \"description\": \"[tamil] Used for pain relief and reducing fever\",\n                \"dosage\": \"[tamil] 500mg-1000mg every 4-6 hours as needed\",\n                \"sideEffects\": \"[tamil] Rarely causes side effects when taken as directed\",\n                \"_id\": \"685e5ed7e09132a2b55f80b2\"\n            }\n        },\n        \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n        \"createdAt\": \"2025-06-27T07:22:20.803Z\",\n        \"updatedAt\": \"2025-06-27T07:22:20.803Z\",\n        \"__v\": 0\n    },\n    {\n        \"_id\": \"685e5e74e09132a2b55f80ac\",\n        \"name\": \"Paracetamol\",\n        \"genericName\": \"Acetaminophen\",\n        \"description\": \"Used for pain relief and reducing fever\",\n        \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n        \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n        \"translations\": {},\n        \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n        \"createdAt\": \"2025-06-27T09:03:48.073Z\",\n        \"updatedAt\": \"2025-06-27T09:03:48.073Z\",\n        \"__v\": 0\n    },\n    {\n        \"_id\": \"685e6859c313b985ae277608\",\n        \"name\": \"Paracetamol\",\n        \"genericName\": \"Acetaminophen\",\n        \"description\": \"Used for pain relief and reducing fever\",\n        \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n        \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n        \"translations\": {},\n        \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n        \"createdAt\": \"2025-06-27T09:46:01.842Z\",\n        \"updatedAt\": \"2025-06-27T09:46:01.842Z\",\n        \"__v\": 0\n    },\n    {\n        \"_id\": \"685e6a79c313b985ae277610\",\n        \"name\": \"Paracetamol\",\n        \"genericName\": \"Acetaminophen\",\n        \"description\": \"Used for pain relief and reducing fever\",\n        \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n        \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n        \"translations\": {},\n        \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n        \"createdAt\": \"2025-06-27T09:55:05.567Z\",\n        \"updatedAt\": \"2025-06-27T09:55:05.567Z\",\n        \"__v\": 0\n    }\n]"
+				}
+			]
+		},
+		{
+			"name": "Get medicine with translations",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-auth-token",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/medicines/685e46ac4a28a7e05aabe9fe/translate?languages=hindi,tamil",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"medicines",
+						"685e46ac4a28a7e05aabe9fe",
+						"translate"
+					],
+					"query": [
+						{
+							"key": "languages",
+							"value": "hindi,tamil"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get medicine with translations",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5001/api/medicines/685e46ac4a28a7e05aabe9fe/translate?languages=hindi,tamil",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"medicines",
+								"685e46ac4a28a7e05aabe9fe",
+								"translate"
+							],
+							"query": [
+								{
+									"key": "languages",
+									"value": "hindi,tamil"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "1011"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"3f3-S3kAJGvPEOfZMQhgu4Blsoxv6PM\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 27 Jun 2025 09:56:07 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "{\n    \"_id\": \"685e46ac4a28a7e05aabe9fe\",\n    \"name\": \"Paracetamol\",\n    \"genericName\": \"Acetaminophen\",\n    \"description\": \"Used for pain relief and reducing fever\",\n    \"dosage\": \"500mg-1000mg every 4-6 hours as needed\",\n    \"sideEffects\": \"Rarely causes side effects when taken as directed\",\n    \"translations\": {\n        \"hindi\": {\n            \"name\": \"[hindi] Paracetamol\",\n            \"genericName\": \"[hindi] Acetaminophen\",\n            \"description\": \"[hindi] Used for pain relief and reducing fever\",\n            \"dosage\": \"[hindi] 500mg-1000mg every 4-6 hours as needed\",\n            \"sideEffects\": \"[hindi] Rarely causes side effects when taken as directed\",\n            \"_id\": \"685e5ed7e09132a2b55f80b1\"\n        },\n        \"tamil\": {\n            \"name\": \"[tamil] Paracetamol\",\n            \"genericName\": \"[tamil] Acetaminophen\",\n            \"description\": \"[tamil] Used for pain relief and reducing fever\",\n            \"dosage\": \"[tamil] 500mg-1000mg every 4-6 hours as needed\",\n            \"sideEffects\": \"[tamil] Rarely causes side effects when taken as directed\",\n            \"_id\": \"685e5ed7e09132a2b55f80b2\"\n        }\n    },\n    \"createdBy\": \"685e45204a28a7e05aabe9fb\",\n    \"createdAt\": \"2025-06-27T07:22:20.803Z\",\n    \"updatedAt\": \"2025-06-27T07:22:20.803Z\",\n    \"__v\": 0\n}"
+				}
+			]
+		},
+		{
+			"name": "supported languages",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-auth-token",
+						"value": "{{token}}",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "http://localhost:5001/api/translations/languages",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "5001",
+					"path": [
+						"api",
+						"translations",
+						"languages"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "supported langauges",
+					"originalRequest": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "x-auth-token",
+								"value": "{{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:5001/api/translations/languages",
+							"protocol": "http",
+							"host": [
+								"localhost"
+							],
+							"port": "5001",
+							"path": [
+								"api",
+								"translations",
+								"languages"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "X-Powered-By",
+							"value": "Express"
+						},
+						{
+							"key": "Access-Control-Allow-Origin",
+							"value": "*"
+						},
+						{
+							"key": "Content-Type",
+							"value": "application/json; charset=utf-8"
+						},
+						{
+							"key": "Content-Length",
+							"value": "631"
+						},
+						{
+							"key": "ETag",
+							"value": "W/\"277-SEuS6gdAijJ9qgoLemC1dWLWbjo\""
+						},
+						{
+							"key": "Date",
+							"value": "Fri, 27 Jun 2025 09:56:22 GMT"
+						},
+						{
+							"key": "Connection",
+							"value": "keep-alive"
+						},
+						{
+							"key": "Keep-Alive",
+							"value": "timeout=5"
+						}
+					],
+					"cookie": [],
+					"body": "[\n    {\n        \"name\": \"hindi\",\n        \"code\": \"hi\",\n        \"nativeName\": \"हिंदी\"\n    },\n    {\n        \"name\": \"tamil\",\n        \"code\": \"ta\",\n        \"nativeName\": \"தமிழ்\"\n    },\n    {\n        \"name\": \"telugu\",\n        \"code\": \"te\",\n        \"nativeName\": \"తెలుగు\"\n    },\n    {\n        \"name\": \"bengali\",\n        \"code\": \"bn\",\n        \"nativeName\": \"বাংলা\"\n    },\n    {\n        \"name\": \"marathi\",\n        \"code\": \"mr\",\n        \"nativeName\": \"मराठी\"\n    },\n    {\n        \"name\": \"gujarati\",\n        \"code\": \"gu\",\n        \"nativeName\": \"ગુજરાતી\"\n    },\n    {\n        \"name\": \"kannada\",\n        \"code\": \"kn\",\n        \"nativeName\": \"ಕನ್ನಡ\"\n    },\n    {\n        \"name\": \"malayalam\",\n        \"code\": \"ml\",\n        \"nativeName\": \"മലയാളം\"\n    },\n    {\n        \"name\": \"punjabi\",\n        \"code\": \"pa\",\n        \"nativeName\": \"ਪੰਜਾਬੀ\"\n    },\n    {\n        \"name\": \"odia\",\n        \"code\": \"or\",\n        \"nativeName\": \"ଓଡ଼ിଆ\"\n    }\n]"
+				}
+			]
+		}
+	]
+}
